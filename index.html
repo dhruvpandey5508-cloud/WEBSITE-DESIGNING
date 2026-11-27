@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CampusCircle — Chat together. Plan together. Split together." />
+  <title>CampusCircle | Student Community</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#" data-view="home"><span class="brand-mark">◈</span><span>Campus<span class="brand-accent">Circle</span></span></a>
+    <div class="campus-label">STUDENT SPACE</div>
+    <nav class="nav-menu">
+      <button class="nav-link active" data-view="home"><span>⌂</span> Home</button>
+      <button class="nav-link" data-view="chats"><span>▣</span> Chats <b class="nav-badge">3</b></button>
+      <button class="nav-link" data-view="money"><span>◈</span> Split Money</button>
+      <button class="nav-link" data-view="plans"><span>▦</span> Plans</button>
+      <button class="nav-link" data-view="events"><span>✦</span> Events</button>
+      <button class="nav-link" data-view="calls"><span>⌁</span> Calls</button>
+      <button class="nav-link" data-view="communities"><span>♧</span> Communities</button>
+      <button class="nav-link" data-view="profile"><span>◉</span> Profile</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="mini-profile"><div class="avatar avatar-purple">DP</div><div><strong>Dhruv Pandey</strong><small>Student · Demo profile</small></div><button id="profileQuick" title="Profile">⋯</button></div>
+      <div class="sidebar-note">Built for campus life<br><span>Chat · Plan · Share</span></div>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <div class="mobile-brand"><span class="brand-mark">◈</span> CampusCircle</div>
+      <div class="search-wrap"><span>⌕</span><input id="globalSearch" placeholder="Search groups, events, plans..." /></div>
+      <div class="top-actions"><button class="icon-btn" id="themeToggle" title="Toggle theme">☾</button><button class="icon-btn notification" title="Notifications">♧<i></i></button><div class="avatar avatar-purple">DP</div></div>
+    </header>
+
+    <section class="view active" id="view-home">
+      <div class="welcome-row"><div><p class="eyebrow">FRIDAY · YOUR CAMPUS, YOUR COMMUNITY</p><h1>Welcome back, Dhruv <span>✦</span></h1><p class="muted">Your people, plans and campus life—all in one circle.</p></div><button class="btn-primary-soft" data-open="createPlan">＋ Create a plan</button></div>
+      <div class="hero-card"><div class="hero-copy"><span class="hero-pill">YOUR STUDENT HUB</span><h2>Make campus life<br>more <em>connected.</em></h2><p>Find your people. Make memories. Keep every plan in one place.</p><button class="btn-bright" data-view="communities">Explore communities ↗</button></div><div class="hero-art"><div class="orb orb1"></div><div class="orb orb2"></div><div class="art-card"><span>✦</span><strong>Good things<br>happen together.</strong><small>CampusCircle community</small></div></div></div>
+      <div class="stats-grid"><div class="stat-card"><span class="stat-icon purple">♧</span><div class="stat-num">24</div><small>Active groups</small></div><div class="stat-card"><span class="stat-icon blue">▦</span><div class="stat-num">15</div><small>Upcoming events</small></div><div class="stat-card"><span class="stat-icon mint">◉</span><div class="stat-num">1.2k</div><small>Students connected</small></div><div class="stat-card"><span class="stat-icon orange">✦</span><div class="stat-num">50+</div><small>Communities</small></div></div>
+      <div class="home-columns"><div class="panel"><div class="panel-head"><div><h3>Recent chats</h3><small>Your conversations</small></div><button class="text-button" data-view="chats">View all →</button></div><div id="homeChats" class="chat-list"></div></div><div class="panel"><div class="panel-head"><div><h3>Upcoming plans</h3><small>Don't miss out</small></div><button class="text-button" data-view="plans">View all →</button></div><div id="homePlans" class="plan-list"></div></div></div>
+      <div class="home-columns second"><div class="panel"><div class="panel-head"><div><h3>Featured events</h3><small>Happening around campus</small></div><button class="text-button" data-view="events">See all →</button></div><div id="homeEvents" class="event-mini-list"></div></div><div class="panel"><div class="panel-head"><div><h3>Recent expenses</h3><small>Group money activity</small></div><button class="text-button" data-view="money">See all →</button></div><div id="homeExpenses" class="expense-list"></div></div></div>
+    </section>
+
+    <section class="view" id="view-chats"><div class="page-heading"><div><p class="eyebrow">YOUR PEOPLE</p><h1>Group chats</h1><p class="muted">Keep the conversation and plans going.</p></div><button class="btn-primary-soft" data-open="createGroup">＋ New group</button></div><div class="panel"><div class="chat-list" id="allChats"></div></div></section>
+    <section class="view" id="view-money"><div class="page-heading"><div><p class="eyebrow">FAIR SHARES, GOOD TIMES</p><h1>Split money</h1><p class="muted">Track group expenses and settle up—no awkward calculations.</p></div><button class="btn-primary-soft" data-open="addExpense">＋ Add expense</button></div><div class="money-summary"><div class="summary-card"><small>Total group expenses</small><h2 id="totalSpent">₹0</h2><span>Across your circles</span></div><div class="summary-card"><small>You are owed</small><h2 class="positive" id="owedAmount">₹0</h2><span>Demo balance</span></div><div class="summary-card"><small>You owe</small><h2 class="negative" id="oweAmount">₹0</h2><span>Demo balance</span></div></div><div class="panel"><div class="panel-head"><h3>Expense history</h3><span class="tag">Saved in this browser</span></div><div id="expensesTable" class="expense-list"></div></div></section>
+    <section class="view" id="view-plans"><div class="page-heading"><div><p class="eyebrow">MAKE IT HAPPEN</p><h1>Plans & hangouts</h1><p class="muted">Create plans, invite your group and see who's in.</p></div><button class="btn-primary-soft" data-open="createPlan">＋ Create plan</button></div><div class="plan-cards" id="plansGrid"></div></section>
+    <section class="view" id="view-events"><div class="page-heading"><div><p class="eyebrow">CAMPUS HAPPENINGS</p><h1>Events</h1><p class="muted">Discover events and join your campus community.</p></div><button class="btn-primary-soft" data-open="createEvent">＋ Create event</button></div><div class="filter-row"><button class="filter active" data-filter="All">All</button><button class="filter" data-filter="Culture">Culture</button><button class="filter" data-filter="Tech">Tech</button><button class="filter" data-filter="Sports">Sports</button><button class="filter" data-filter="Social">Social</button></div><div class="event-grid" id="eventsGrid"></div></section>
+    <section class="view" id="view-calls"><div class="page-heading"><div><p class="eyebrow">MEET YOUR CIRCLE</p><h1>Calls</h1><p class="muted">Demo call rooms. Real calls require a calling service and backend.</p></div></div><div class="call-grid"><div class="call-card"><div class="call-visual"><div class="call-avatar">C</div><div class="call-avatar">A</div><div class="call-avatar">S</div><div class="call-avatar">L</div></div><h3>Project Team Room</h3><p>4 members · Study & project discussion</p><button class="btn-bright call-btn" data-call="Project Team Room">Join demo call</button></div><div class="call-card"><div class="call-visual warm"><div class="call-avatar">D</div><div class="call-avatar">P</div><div class="call-avatar">R</div></div><h3>College Friends</h3><p>8 members · Catch up & make plans</p><button class="btn-bright call-btn" data-call="College Friends">Join demo call</button></div></div></section>
+    <section class="view" id="view-communities"><div class="page-heading"><div><p class="eyebrow">FIND YOUR PEOPLE</p><h1>Communities</h1><p class="muted">Explore student circles around interests.</p></div></div><div class="community-grid" id="communityGrid"></div></section>
+    <section class="view" id="view-profile"><div class="page-heading"><div><p class="eyebrow">YOUR CIRCLE PROFILE</p><h1>Student profile</h1></div></div><div class="panel profile-panel"><div class="profile-cover"></div><div class="profile-info"><div class="avatar avatar-purple avatar-large">DP</div><h2>Dhruv Pandey</h2><p>B.Tech · CSE AIML · Group 2</p><p class="muted">Manav Rachna University · Demo profile</p><div class="profile-tags"><span>Technology</span><span>Music</span><span>Travel</span><span>Campus life</span></div><button class="btn-primary-soft" id="editProfile">Edit profile details</button></div></div></section>
+  </main>
+</div>
+
+<!-- modal system -->
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal-box"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></div></div>
+<div class="toast" id="toast"></div>
+<div class="call-overlay" id="callOverlay"><div class="call-window"><button class="modal-close" id="callClose">×</button><div class="call-live">● DEMO CALL ROOM</div><h2 id="callTitle">Group call</h2><p>This is a visual call prototype. Live audio/video is not connected.</p><div class="call-tiles"><div class="tile">DP<small>You</small></div><div class="tile">AS<small>Ashutosh</small></div><div class="tile">LS<small>Lovish</small></div><div class="tile">PS<small>Prince</small></div></div><div class="call-controls"><button>🎙 Mute</button><button>▣ Camera</button><button class="hangup" id="hangup">End call</button></div></div></div>
+<script src="script.js"></script>
+</body>
+</html>
